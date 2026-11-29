@@ -51,3 +51,9 @@ def test_no_service_publishes_without_loopback_prefix():
         "Services publishing without 127.0.0.1 host prefix: "
         + ", ".join(f"{s}: {e}" for s, e in violations)
     )
+
+
+def test_socket_proxy_mounts_rootless_socket_without_user():
+    proxy = _load_compose()["services"]["docker-socket-proxy"]
+    assert proxy["volumes"] == ["/run/user/1000/docker.sock:/var/run/docker.sock:ro"]
+    assert "user" not in proxy

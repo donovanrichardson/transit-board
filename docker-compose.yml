@@ -200,7 +200,7 @@ services:
       GRPC: 0
       LOG_LEVEL: warning
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /run/user/1000/docker.sock:/var/run/docker.sock:ro
     networks:
       - docker-proxy-internal
     mem_limit: 32m
