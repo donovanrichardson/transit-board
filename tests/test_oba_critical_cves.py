@@ -48,3 +48,9 @@ def test_dockerfile_verifies_checksums(old_jar):
 @pytest.mark.parametrize("old_jar", ["commons-collections-3.2.jar", "freemarker-2.3.31.jar"])
 def test_dockerfile_guards_missing_jar(old_jar):
     assert re.search(rf"test -f \S*{re.escape(old_jar)} \|\| exit 1", _swap_run(old_jar))
+
+
+def test_dockerfile_server_xml_guard_kept():
+    text = _load_dockerfile()
+    assert "grep -qF 'pattern=\"%h %l %u %t &quot;%r&quot; %s %b\"' /usr/local/tomcat/conf/server.xml" in text
+    assert "grep -qF 'pattern=\"%h %l %u %t &quot;%m %U %H&quot; %s %b\"' /usr/local/tomcat/conf/server.xml" in text
