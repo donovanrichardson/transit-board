@@ -33,12 +33,18 @@ def test_dockerfile_swaps_commons_collections():
     assert ROOT_LIB in run and FED_LIB in run
 
 
-@pytest.mark.parametrize("old_jar", ["commons-collections-3.2.jar"])
+def test_dockerfile_swaps_freemarker():
+    run = _swap_run("freemarker-2.3.31.jar")
+    assert "freemarker-2.3.35.jar" in run
+    assert ROOT_LIB in run and FED_LIB not in run
+
+
+@pytest.mark.parametrize("old_jar", ["commons-collections-3.2.jar", "freemarker-2.3.31.jar"])
 def test_dockerfile_verifies_checksums(old_jar):
     run = _swap_run(old_jar)
     assert re.search(r"wget .*\.jar.*\n.*echo \"[0-9a-f]{64}  .*\" \| sha256sum -c -", run)
 
 
-@pytest.mark.parametrize("old_jar", ["commons-collections-3.2.jar"])
+@pytest.mark.parametrize("old_jar", ["commons-collections-3.2.jar", "freemarker-2.3.31.jar"])
 def test_dockerfile_guards_missing_jar(old_jar):
     assert re.search(rf"test -f \S*{re.escape(old_jar)} \|\| exit 1", _swap_run(old_jar))
