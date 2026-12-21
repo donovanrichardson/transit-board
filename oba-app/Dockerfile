@@ -15,6 +15,12 @@ RUN wget -q -O /tmp/commons-collections-3.2.2.jar https://repo1.maven.org/maven2
     done && \
     rm /tmp/commons-collections-3.2.2.jar
 
+RUN wget -q -O /tmp/freemarker-2.3.35.jar https://repo1.maven.org/maven2/org/freemarker/freemarker/2.3.35/freemarker-2.3.35.jar && \
+    echo "0fac87dddd78f1223139e8ef88e819c7f483c0a3835cdf5982ad5e4576d1d896  /tmp/freemarker-2.3.35.jar" | sha256sum -c - && \
+    test -f /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/freemarker-2.3.31.jar || exit 1 && \
+    rm /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/freemarker-2.3.31.jar && \
+    mv /tmp/freemarker-2.3.35.jar /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+
 COPY bundle-watcher-lib.sh /usr/local/bin/bundle-watcher-lib.sh
 COPY bundle-watcher.sh /usr/local/bin/bundle-watcher.sh
 RUN chmod +x /usr/local/bin/bundle-watcher.sh
