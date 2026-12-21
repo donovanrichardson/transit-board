@@ -22,7 +22,8 @@ services:
 
   oba_app_base:
     build:
-      context: https://github.com/OneBusAway/onebusaway-docker.git#main:oba
+      # upstream tag 2.7.3-v1.0.0
+      context: https://github.com/OneBusAway/onebusaway-docker.git#daf979c39a746c1d3760c2af62d7e0201f944680:oba
     image: transit-board-oba_app_base
     profiles:
       - build
